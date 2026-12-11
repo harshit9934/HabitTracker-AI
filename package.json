@@ -1,0 +1,11 @@
+{
+  "name": "habit-tracker",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend/ai-habit-tracker-ui-boilerplate-code run dev",
+    "build": "npm --prefix frontend/ai-habit-tracker-ui-boilerplate-code run build",
+    "lint": "npm --prefix frontend/ai-habit-tracker-ui-boilerplate-code run lint",
+    "preview": "npm --prefix frontend/ai-habit-tracker-ui-boilerplate-code run preview",
+    "backend": "npm --prefix backend start"
+  }
+}

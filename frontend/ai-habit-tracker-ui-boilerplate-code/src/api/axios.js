@@ -71,7 +71,7 @@ const mockStreak = (keys) => {
   for (const k of sorted) {
     if (prev) {
       const diff = Math.round(
-        (new Date(k) - new Date(prev)) / (1000 * 60 * 60 * 24)
+        (new Date(k) - new Date(prev)) / (1000 * 60 * 60 * 24),
       );
       run = diff === 1 ? run + 1 : 1;
     } else run = 1;
@@ -111,8 +111,7 @@ const route = async (method, url, data, params) => {
     return state.habits
       .filter((h) => includeArchived || !h.isArchived)
       .sort(
-        (a, b) =>
-          a.order - b.order || a.createdAt.localeCompare(b.createdAt)
+        (a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt),
       );
   }
   if (method === "POST" && url === "/habits") {
@@ -161,7 +160,7 @@ const route = async (method, url, data, params) => {
   if (method === "POST" && url === "/logs") {
     const completedDate = data.date || todayKey();
     const exists = state.logs.find(
-      (l) => l.habitId === data.habitId && l.completedDate === completedDate
+      (l) => l.habitId === data.habitId && l.completedDate === completedDate,
     );
     if (exists) return exists;
     const log = {
@@ -176,7 +175,7 @@ const route = async (method, url, data, params) => {
   if (method === "DELETE" && url === "/logs") {
     const completedDate = data.date || todayKey();
     state.logs = state.logs.filter(
-      (l) => !(l.habitId === data.habitId && l.completedDate === completedDate)
+      (l) => !(l.habitId === data.habitId && l.completedDate === completedDate),
     );
     return { message: "Unmarked" };
   }
@@ -187,7 +186,7 @@ const route = async (method, url, data, params) => {
   if (method === "GET" && url === "/logs/range") {
     const { start, end } = params || {};
     return state.logs.filter(
-      (l) => l.completedDate >= start && l.completedDate <= end
+      (l) => l.completedDate >= start && l.completedDate <= end,
     );
   }
   if (method === "GET" && url === "/logs/heatmap") {
@@ -213,9 +212,12 @@ const route = async (method, url, data, params) => {
           (l) =>
             l.habitId === h._id &&
             l.completedDate >= days30[0] &&
-            l.completedDate <= days30[days30.length - 1]
+            l.completedDate <= days30[days30.length - 1],
         );
-        const keys = hLogs.map((l) => l.completedDate).sort().reverse();
+        const keys = hLogs
+          .map((l) => l.completedDate)
+          .sort()
+          .reverse();
         const { current, longest } = mockStreak(keys);
         return {
           habitId: h._id,
@@ -259,7 +261,7 @@ const route = async (method, url, data, params) => {
   if (method === "POST" && url === "/ai/chat") {
     const q = data?.question || "";
     const matched = Object.entries(mockAI.chat).find(([k]) =>
-      q.toLowerCase().includes(k.toLowerCase().slice(0, 25))
+      q.toLowerCase().includes(k.toLowerCase().slice(0, 25)),
     );
     return {
       content:
