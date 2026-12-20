@@ -4,6 +4,8 @@ import cors from "cors";
 import { connectDB } from "../config/db.js";
 import { notFound, errorHandler } from "../middleware/handler.js";
 import authRoutes from "../routes/auth.js";
+import habitRoutes from "../routes/habit.js";
+import logRoutes from "../routes/log.js";
 
 const app = express();
 const allowedOrigins = (process.env.CLIENT_URLS || "")
@@ -37,6 +39,12 @@ app.get("/api/health", (req, res) => {
 });
 // auth routes
 app.use("/api/auth", authRoutes);
+
+// habit routes
+app.use("/api/habits", habitRoutes);
+
+// log routes
+app.use("/api/logs", logRoutes);
 
 // error handling middleware
 app.use(notFound);
