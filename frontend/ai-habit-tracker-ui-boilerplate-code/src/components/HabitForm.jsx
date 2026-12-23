@@ -2,11 +2,12 @@ import { useState } from "react";
 import { CATEGORIES, COLORS, ICONS } from "../utils/constants.js";
 
 export default function HabitForm({ initial, onSubmit, onCancel, submitting }) {
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: initial?.name || "",
     description: initial?.description || "",
     category: initial?.category || "Health",
-    frequency: initial?.frequency || "daily",
+    frequency: initial?.frequency?.toLowerCase() || "daily",
     targetDays: initial?.targetDays || 7,
     color: initial?.color || COLORS[0],
     icon: initial?.icon || ICONS[0],
@@ -18,13 +19,21 @@ export default function HabitForm({ initial, onSubmit, onCancel, submitting }) {
       [k]: e.target ? e.target.value : e,
     }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim()) return;
-    onSubmit({
-      ...form,
-      targetDays: Number(form.targetDays),
-    });
+    setError("");
+    try {
+      await onSubmit({
+        ...form,
+        targetDays: Number(form.targetDays),
+      });
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to save the habit. Check your connection and try again.",
+      );
+    }
   };
 
   return (
@@ -139,6 +148,11 @@ export default function HabitForm({ initial, onSubmit, onCancel, submitting }) {
           {submitting ? "Saving..." : initial ? "Save changes" : "Create habit"}
         </button>
       </div>
+      {error && (
+        <p className="text-sm text-rose-500" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

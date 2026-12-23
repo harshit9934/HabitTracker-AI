@@ -5,7 +5,7 @@ export const getHabits = async (req, res) => {
   try {
     const { includeArchived } = req.query;
     const filter = { userId: req.user._id };
-    if (!includeArchived !== "true") filter.isArchived = false;
+    if (includeArchived !== "true") filter.isArchived = false;
     const habits = await Habit.find(filter).sort({ order: 1, createdAt: 1 });
     res.json(habits);
   } catch (err) {
@@ -65,7 +65,6 @@ export const updateHabit = async (req, res) => {
       "name",
       "description",
       "category",
-      "frequency",
       "targetDays",
       "color",
       "icon",
@@ -76,10 +75,28 @@ export const updateHabit = async (req, res) => {
         habit[f] = req.body[f];
       }
     }
+    if (req.body.frequency !== undefined) {
+      const frequencies = {
+        daily: "Daily",
+        weekly: "Weekly",
+        monthly: "Monthly",
+      };
+      const frequency =
+        typeof req.body.frequency === "string"
+          ? frequencies[req.body.frequency.trim().toLowerCase()]
+          : undefined;
+      if (!frequency) {
+        return res
+          .status(400)
+          .json({ message: "Frequency must be Daily, Weekly, or Monthly" });
+      }
+      habit.frequency = frequency;
+    }
     await habit.save();
     res.json(habit);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    const statusCode = err.name === "ValidationError" ? 400 : 500;
+    res.status(statusCode).json({ message: err.message });
   }
 };
 
@@ -105,9 +122,9 @@ export const archiveHabit = async (req, res) => {
       userId: req.user._id,
     });
     if (!habit) return res.status(404).json({ message: "Habit not found" });
-    habit.isArchived = true;
+    habit.isArchived = !habit.isArchived;
     await habit.save();
-    res.json({ message: "Habit archived successfully" });
+    res.json(habit);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

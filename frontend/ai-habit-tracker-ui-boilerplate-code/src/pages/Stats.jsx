@@ -49,8 +49,8 @@ export default function Stats() {
       byDate[key] = 0;
     }
     for (const l of logs) {
-      if (byDate[l.completedDate] !== undefined)
-        byDate[l.completedDate] += 1;
+      if (byDate[l.completeDate] !== undefined)
+        byDate[l.completeDate] += 1;
     }
     return Object.entries(byDate).map(([k, v]) => ({
       label: format(parseISO(k), "MMM d"),
@@ -64,7 +64,7 @@ export default function Stats() {
     for (let i = 6; i >= 0; i--) {
       const d = subDays(end, i);
       const key = format(d, "yyyy-MM-dd");
-      const count = logs.filter((l) => l.completedDate === key).length;
+      const count = logs.filter((l) => l.completeDate === key).length;
       out.push({ label: format(d, "EEE"), count });
     }
     return out;

@@ -6,6 +6,7 @@ import { notFound, errorHandler } from "../middleware/handler.js";
 import authRoutes from "../routes/auth.js";
 import habitRoutes from "../routes/habit.js";
 import logRoutes from "../routes/log.js";
+import aiRoutes from "../routes/ai.js";
 
 const app = express();
 const allowedOrigins = (process.env.CLIENT_URLS || "")
@@ -45,6 +46,7 @@ app.use("/api/habits", habitRoutes);
 
 // log routes
 app.use("/api/logs", logRoutes);
+app.use("/api/ai", aiRoutes);
 
 // error handling middleware
 app.use(notFound);

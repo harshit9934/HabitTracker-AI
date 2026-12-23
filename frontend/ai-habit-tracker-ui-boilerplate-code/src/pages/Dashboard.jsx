@@ -64,7 +64,7 @@ export default function Dashboard() {
       for (const h of habitsRes.data) byId[h._id] = [];
       for (const l of allRange.data) {
         if (!byId[l.habitId]) byId[l.habitId] = [];
-        byId[l.habitId].push(l.completedDate);
+        byId[l.habitId].push(l.completeDate);
       }
       for (const k of Object.keys(byId))
         byId[k] = byId[k].sort().reverse();
@@ -87,7 +87,7 @@ export default function Dashboard() {
     const out = {};
     for (const l of weekLogs) {
       if (!out[l.habitId]) out[l.habitId] = [];
-      out[l.habitId].push(l.completedDate);
+      out[l.habitId].push(l.completeDate);
     }
     return out;
   }, [weekLogs]);

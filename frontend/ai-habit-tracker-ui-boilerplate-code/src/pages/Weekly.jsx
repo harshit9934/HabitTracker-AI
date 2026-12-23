@@ -37,7 +37,7 @@ export default function Weekly() {
     const out = {};
     for (const l of logs) {
       if (!out[l.habitId]) out[l.habitId] = [];
-      out[l.habitId].push(l.completedDate);
+      out[l.habitId].push(l.completeDate);
     }
     return out;
   }, [logs]);
@@ -48,7 +48,7 @@ export default function Weekly() {
 
   const dayTotals = days.map((d) => ({
     ...d,
-    count: logs.filter((l) => l.completedDate === d.key).length,
+    count: logs.filter((l) => l.completeDate === d.key).length,
   }));
   const bestDay = [...dayTotals].sort((a, b) => b.count - a.count)[0];
 

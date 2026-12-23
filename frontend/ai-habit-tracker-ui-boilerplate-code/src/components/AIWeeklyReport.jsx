@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Sparkles, ChevronDown, RefreshCw } from "lucide-react";
-import api from "../api/axios.js";
+import authApi from "../api/authApi.js";
 import Markdown from "./Markdown.jsx";
 
 export default function AIWeeklyReport() {
@@ -12,11 +12,11 @@ export default function AIWeeklyReport() {
   const generate = async () => {
     setLoading(true);
     try {
-      const res = await api.post("/ai/weekly-report");
+      const res = await authApi.post("/ai/weekly-report");
       setContent(res.data.content);
       setGeneratedAt(new Date());
       setExpanded(true);
-    } catch (e) {
+    } catch {
       setContent("Failed to generate report. Please try again.");
     } finally {
       setLoading(false);

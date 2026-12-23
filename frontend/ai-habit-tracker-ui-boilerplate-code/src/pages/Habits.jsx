@@ -51,7 +51,7 @@ export default function Habits() {
       for (const h of habitsRes.data) byId[h._id] = [];
       for (const l of rangeRes.data) {
         if (!byId[l.habitId]) byId[l.habitId] = [];
-        byId[l.habitId].push(l.completedDate);
+        byId[l.habitId].push(l.completeDate);
       }
       for (const k of Object.keys(byId)) byId[k] = byId[k].sort().reverse();
       setLogsByHabit(byId);

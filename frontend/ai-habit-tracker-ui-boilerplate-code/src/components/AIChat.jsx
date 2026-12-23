@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { MessageCircle, Send, X, Sparkles, RefreshCw } from "lucide-react";
-import api from "../api/axios.js";
+import authApi from "../api/authApi.js";
 import Markdown from "./Markdown.jsx";
 
 const SAMPLES = [
@@ -33,17 +33,19 @@ export default function AIChat() {
     setMessages((m) => [...m, { role: "user", content: q }]);
     setLoading(true);
     try {
-      const res = await api.post("/ai/chat", { question: q });
+      const res = await authApi.post("/ai/chat", { question: q });
       setMessages((m) => [
         ...m,
         { role: "assistant", content: res.data.content },
       ]);
-    } catch {
+    } catch (error) {
       setMessages((m) => [
         ...m,
         {
           role: "assistant",
-          content: "Sorry, I couldn't answer that right now.",
+          content:
+            error.response?.data?.message ||
+            "Sorry, I couldn't answer that right now. Check that the backend is running and Gemini is configured.",
         },
       ]);
     } finally {

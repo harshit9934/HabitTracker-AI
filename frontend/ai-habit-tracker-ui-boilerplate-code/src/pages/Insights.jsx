@@ -26,6 +26,7 @@ import {
   Cell as PieCell,
 } from "recharts";
 import api from "../api/axios.js";
+import authApi from "../api/authApi.js";
 import LoadingSpinner from "../components/LoadingSpinner.jsx";
 import Markdown from "../components/Markdown.jsx";
 import { weekKeysFor, streakFromKeys } from "../utils/dateHelpers.js";
@@ -108,7 +109,7 @@ export default function Insights() {
   const generateReport = async () => {
     setReportLoading(true);
     try {
-      const res = await api.post("/ai/weekly-report");
+      const res = await authApi.post("/ai/weekly-report");
       setReport(res.data.content);
       const now = new Date();
       setReportGeneratedAt(now);
@@ -129,11 +130,11 @@ export default function Insights() {
     [thisWeek]
   );
   const thisWeekLogs = useMemo(
-    () => logs.filter((l) => thisWeekKeys.has(l.completedDate)),
+    () => logs.filter((l) => thisWeekKeys.has(l.completeDate)),
     [logs, thisWeekKeys]
   );
   const lastWeekLogs = useMemo(
-    () => logs.filter((l) => !thisWeekKeys.has(l.completedDate)),
+    () => logs.filter((l) => !thisWeekKeys.has(l.completeDate)),
     [logs, thisWeekKeys]
   );
 
@@ -151,16 +152,16 @@ export default function Insights() {
     : 0;
 
   const dailyData = thisWeek.map((d) => {
-    const count = thisWeekLogs.filter((l) => l.completedDate === d.key).length;
+    const count = thisWeekLogs.filter((l) => l.completeDate === d.key).length;
     return { label: d.label, count };
   });
 
   const compareData = thisWeek.map((d, idx) => {
     const thisCount = thisWeekLogs.filter(
-      (l) => l.completedDate === d.key
+      (l) => l.completeDate === d.key
     ).length;
     const lastCount = lastWeekLogs.filter(
-      (l) => l.completedDate === lastWeek[idx].key
+      (l) => l.completeDate === lastWeek[idx].key
     ).length;
     return { label: d.label, "This week": thisCount, "Last week": lastCount };
   });
@@ -205,7 +206,7 @@ export default function Insights() {
     for (const h of habits) {
       const keys = logs
         .filter((l) => String(l.habitId) === String(h._id))
-        .map((l) => l.completedDate)
+        .map((l) => l.completeDate)
         .sort()
         .reverse();
       out[h._id] = streakFromKeys(keys);
